@@ -14,7 +14,8 @@ export const portfolio = {
 
   description:
     // "I build scalable backend systems, automation frameworks, and modern web applications focused on performance, reliability, and clean architecture.",
-    "",
+      // "SDET & Software Engineer with 2+ years architecting test automation frameworks, CI/CD quality gates, and production-grade backend systems. I've delivered across enterprise and startup environments — driving 99% QA accuracy for global clients like Ford, Roche, and Microsoft while stepping up on regional platform rollouts to own requirement analysis, automation strategy, and end-to-end UAT sign-off.", 
+"Driven by curiosity to build, wired as an SDET to break—automating reliable releases across web, API, and CI/CD pipelines.",
 
   email: "balyanaman013@gmail.com",
   phone: "+91 8307070466",
@@ -24,9 +25,8 @@ export const portfolio = {
 
   about: {
     summary:
-    "SDET & Software Engineer with 2+ years architecting test automation frameworks, CI/CD quality gates, and production-grade backend systems. I've delivered across enterprise and startup environments — driving 99% QA accuracy for global clients like Ford, Roche, and Microsoft while stepping up on regional platform rollouts to own requirement analysis, automation strategy, and end-to-end UAT sign-off.", 
-    // "Software Engineer with 2+ years building production-grade REST APIs, workflow automation systems, and client-facing platforms. I've worked across compliance and energy domains at early-stage startups — stepping up as product owner on multiple regional platform rollouts, owning requirement gathering, team coordination, and UAT sign-off end to end.",
-    highlights: [
+    "Driven by curiosity to build, wired as an SDET to break—automating reliable releases across web, API, and CI/CD pipelines.",
+     highlights: [
       { value: "2+",  label: "Years Experience"     },
       // { value: "4",   label: "Companies"            },
       { value: "3+",  label: "Platforms Deployed"   },

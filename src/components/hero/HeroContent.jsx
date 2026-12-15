@@ -102,8 +102,8 @@ const HeroContent = () => {
       <motion.div className="hero-stats" {...fadeUp(0.62)}>
         {[
           { n: 2, s: "+", label: "Years Exp." },
-          { n: 4,  s: "",  label: "Companies"  },
-          { n: 50, s: "+", label: "Bugs Killed" },
+          // { n: 4,  s: "",  label: "Companies"  },
+          { n: 500, s: "+", label: "Bugs Killed" },
         ].map((s) => (
           <div key={s.label}>
             <span className="hero-stat-num">

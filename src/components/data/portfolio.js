@@ -1,9 +1,10 @@
 export const portfolio = {
   name: "Aman Balyan",
   shortName: "Aman",
-  title: "Software Engineer",
+  title: "SDET",
 
   roles: [
+    // "Software Developmenyt Engineer in Test",
     "Software Engineer",
     // "Backend Developer",
     // "Java Developer",
@@ -12,7 +13,8 @@ export const portfolio = {
   ],
 
   description:
-    "I build scalable backend systems, automation frameworks, and modern web applications focused on performance, reliability, and clean architecture.",
+    // "I build scalable backend systems, automation frameworks, and modern web applications focused on performance, reliability, and clean architecture.",
+    "",
 
   email: "balyanaman013@gmail.com",
   phone: "+91 8307070466",
@@ -22,41 +24,84 @@ export const portfolio = {
 
   about: {
     summary:
-      "Software Engineer with 2+ years building production-grade REST APIs, workflow automation systems, and client-facing platforms. I've worked across compliance and energy domains at early-stage startups — stepping up as product owner on multiple regional platform rollouts, owning requirement gathering, team coordination, and UAT sign-off end to end.",
+    "SDET & Software Engineer with 2+ years architecting test automation frameworks, CI/CD quality gates, and production-grade backend systems. I've delivered across enterprise and startup environments — driving 99% QA accuracy for global clients like Ford, Roche, and Microsoft while stepping up on regional platform rollouts to own requirement analysis, automation strategy, and end-to-end UAT sign-off.", 
+    // "Software Engineer with 2+ years building production-grade REST APIs, workflow automation systems, and client-facing platforms. I've worked across compliance and energy domains at early-stage startups — stepping up as product owner on multiple regional platform rollouts, owning requirement gathering, team coordination, and UAT sign-off end to end.",
     highlights: [
       { value: "2+",  label: "Years Experience"     },
-      { value: "4",   label: "Companies"            },
+      // { value: "4",   label: "Companies"            },
       { value: "3+",  label: "Platforms Deployed"   },
-      { value: "50+", label: "Defects Tracked"      },
+      { value: "500+", label: "Defects Tracked"      },
     ],
   },
 
-  skills: [
-    {
-      category: "Languages",
-      items: ["Java", "Python", "SQL", "Bash"],
-    },
-    {
-      category: "Frameworks",
-      items: ["Spring Boot", "Spring MVC", "Spring Security", "Hibernate/JPA", "React.js", "REST Assured"],
-    },
-    {
-      category: "Cloud & DevOps",
-      items: ["AWS EC2", "AWS S3", "AWS VPC", "Docker", "Jenkins", "CI/CD"],
-    },
-    {
-      category: "Databases & Messaging",
-      items: ["MySQL", "Redis", "Kafka"],
-    },
-    {
-      category: "Testing & QA",
-      items: ["Selenium WebDriver", "TestNG", "Postman", "SonarQube"],
-    },
-    {
-      category: "Tools",
-      items: ["Git", "GitHub", "Maven", "JIRA"],
-    },
-  ],
+ skills: [
+  {
+    category: "Languages",
+    items: ["Java", "Python", "SQL"],
+  },
+  {
+    category: "Test Automation",
+    items: [
+      "Selenium WebDriver",
+      "TestNG",
+      "JUnit",
+      "REST Assured",
+      "Postman",
+      "Appium",
+      "Page Object Model (POM)",
+      "Data-Driven Frameworks",
+      "Headless Execution",
+    ],
+  },
+  {
+    category: "QA & API/DB Testing",
+    items: [
+      "E2E & Regression Testing",
+      "Functional & UAT",
+      "Smoke & Sanity",
+      "REST API & JSON Validation",
+      "SQL Database Validation",
+      "Batch/Data Validation",
+      "STLC & Defect Triage",
+    ],
+  },
+  {
+    category: "Frameworks & Web",
+    items: [
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Security",
+      "Hibernate/JPA",
+      "React.js",
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      "Jenkins",
+      "Docker",
+      "GitHub Actions",
+      "SonarQube",
+      "AWS (EC2, S3, VPC)",
+      "CI/CD ",
+    ],
+  },
+  {
+    category: "Databases & Messaging",
+    items: ["MySQL", "Redis"],
+  },
+  {
+    category: "Tools & Add-Ons",
+    items: [
+      "Git",
+      "GitHub",
+      "Maven",
+      "JIRA",
+      "Agile ",
+      "Root Cause Analysis",
+    ],
+  },
+],
 
   experience: [
     {

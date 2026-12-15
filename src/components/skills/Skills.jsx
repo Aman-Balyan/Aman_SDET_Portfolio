@@ -2,48 +2,63 @@ import { useState, useEffect, useRef } from "react";
 import "./Skills.css";
 
 // ── CATEGORIES ────────────────────────────────────────────
-const CATEGORIES = ["All", "Backend", "Frontend", "Cloud", "Testing", "Tools", "AI"];
+const CATEGORIES = ["All", "Testing & QA", "Backend & DB", "Cloud & CI/CD", "Frontend", "Tools", "AI"];
 
 const SKILLS = [
-  { name: "Java",            color: "#f89820", cat: "Backend"  },
-  { name: "Spring Boot",     color: "#6db33f", cat: "Backend"  },
-  { name: "Spring MVC",      color: "#6db33f", cat: "Backend"  },
-  { name: "Spring Security", color: "#6db33f", cat: "Backend"  },
-  { name: "Hibernate/JPA",   color: "#bcae79", cat: "Backend"  },
-  { name: "REST Assured",    color: "#6db33f", cat: "Backend"  },
-  { name: "Python",          color: "#3776ab", cat: "Backend"  },
-  { name: "SQL",             color: "#336791", cat: "Backend"  },
-  { name: "Bash",            color: "#4eaa25", cat: "Backend"  },
-  { name: "Kafka",           color: "#a855f7", cat: "Backend"  },
-  { name: "Redis",           color: "#dc382d", cat: "Backend"  },
-  { name: "MySQL",           color: "#4479a1", cat: "Backend"  },
-  { name: "React.js",        color: "#61dafb", cat: "Frontend" },
-  { name: "AWS",             color: "#ff9900", cat: "Cloud"    },
-  { name: "Docker",          color: "#2496ed", cat: "Cloud"    },
-  { name: "Jenkins",         color: "#d33833", cat: "Cloud"    },
-  { name: "CI/CD",           color: "#22d3ee", cat: "Cloud"    },
-  { name: "Selenium",        color: "#43b02a", cat: "Testing"  },
-  { name: "TestNG",          color: "#ea5c2b", cat: "Testing"  },
-  { name: "Postman",         color: "#ff6c37", cat: "Testing"  },
-  { name: "SonarQube",       color: "#4e9bcd", cat: "Testing"  },
-  { name: "Git",             color: "#f05032", cat: "Tools"    },
-  { name: "GitHub",          color: "#e0e0e0", cat: "Tools"    },
-  { name: "Maven",           color: "#c71a36", cat: "Tools"    },
-  { name: "JIRA",            color: "#0052cc", cat: "Tools"    },
-  { name: "Generative AI",   color: "#58f795", cat: "AI"       },
-  { name: "LLM APIs",        color: "#63e6f5", cat: "AI"       },
+  // Testing & QA (Lead SDET Stack)
+  { name: "Selenium WebDriver", color: "#43b02a", cat: "Testing & QA"  },
+  { name: "TestNG",             color: "#ea5c2b", cat: "Testing & QA"  },
+  { name: "JUnit",              color: "#25a162", cat: "Testing & QA"  },
+  { name: "REST Assured",       color: "#6db33f", cat: "Testing & QA"  },
+  { name: "Postman",            color: "#ff6c37", cat: "Testing & QA"  },
+  { name: "Appium",             color: "#662d91", cat: "Testing & QA"  },
+  { name: "Page Object Model",  color: "#22d3ee", cat: "Testing & QA"  },
+  { name: "API & SQL Validation", color: "#38bdf8", cat: "Testing & QA"  },
+  { name: "E2E & Regression",   color: "#a855f7", cat: "Testing & QA"  },
+  { name: "UAT & STLC",         color: "#f472b6", cat: "Testing & QA"  },
+
+  // Backend & DB (White-Box & Engineering Core)
+  { name: "Java",               color: "#f89820", cat: "Backend & DB"  },
+  { name: "Python",             color: "#3776ab", cat: "Backend & DB"  },
+  { name: "SQL",                color: "#336791", cat: "Backend & DB"  },
+  { name: "Spring Boot",        color: "#6db33f", cat: "Backend & DB"  },
+  { name: "Spring MVC",         color: "#6db33f", cat: "Backend & DB"  },
+  { name: "Spring Security",    color: "#6db33f", cat: "Backend & DB"  },
+  { name: "Hibernate/JPA",      color: "#bcae79", cat: "Backend & DB"  },
+  { name: "MySQL",              color: "#4479a1", cat: "Backend & DB"  },
+  { name: "Redis",              color: "#dc382d", cat: "Backend & DB"  },
+  // { name: "Kafka",              color: "#a855f7", cat: "Backend & DB"  },
+  // { name: "Bash",               color: "#4eaa25", cat: "Backend & DB"  },
+
+  // Cloud & CI/CD
+  { name: "Jenkins",            color: "#d33833", cat: "Cloud & CI/CD" },
+  { name: "Docker",             color: "#2496ed", cat: "Cloud & CI/CD" },
+  { name: "GitHub",     color: "#2088ff", cat: "Cloud & CI/CD" },
+  { name: "SonarQube",          color: "#4e9bcd", cat: "Cloud & CI/CD" },
+  { name: "CI/CD ",color: "#22d3ee", cat: "Cloud & CI/CD" },
+  { name: "AWS (EC2, S3, VPC)", color: "#ff9900", cat: "Cloud & CI/CD" },
+
+  // Frontend
+  { name: "React.js",           color: "#61dafb", cat: "Frontend"      },
+
+  // Tools
+  { name: "Git",                color: "#f05032", cat: "Tools"         },
+  { name: "GitHub",             color: "#e0e0e0", cat: "Tools"         },
+  { name: "Maven",              color: "#c71a36", cat: "Tools"         },
+  { name: "JIRA",               color: "#0052cc", cat: "Tools"         },
+  { name: "Agile / Scrum",      color: "#34d399", cat: "Tools"         },
+
+  // AI
+  { name: "Generative AI",      color: "#58f795", cat: "AI"            },
+  { name: "LLM APIs",           color: "#63e6f5", cat: "AI"            },
 ];
 
-// random fly-in direction for each skill — stable per mount
-
-
-// random stagger delay per skill
+// random stagger delay per skill — safe regardless of array length
 const DELAYS = SKILLS.map(() => Math.random() * 0.5);
 
 // ── SKILL PILL ────────────────────────────────────────────
-const SkillPill = ({ skill, index, active, anyHovered, onHover, onLeave, inView }) => {
+const SkillPill = ({ skill, delay, active, anyHovered, onHover, onLeave, inView }) => {
   const [hovered, setHovered] = useState(false);
-  const delay   = DELAYS[index];
   const isDimmed = anyHovered && !hovered;
   const isHidden = !active;
 
@@ -56,12 +71,12 @@ const SkillPill = ({ skill, index, active, anyHovered, onHover, onLeave, inView 
         ${hovered           ? "skill-pill--hovered"  : ""}
         ${isDimmed          ? "skill-pill--dimmed"   : ""}
       `}
-     style={{
-  "--col":   skill.color,
-  "--tx":    "0px",
-  "--ty":    "30px",
-  "--delay": `${delay}s`,
-}}
+      style={{
+        "--col":   skill.color,
+        "--tx":    "0px",
+        "--ty":    "30px",
+        "--delay": `${delay}s`,
+      }}
       onMouseEnter={() => { setHovered(true);  onHover(); }}
       onMouseLeave={() => { setHovered(false); onLeave(); }}
     >
@@ -79,9 +94,9 @@ const SkillPill = ({ skill, index, active, anyHovered, onHover, onLeave, inView 
 
 // ── MAIN ─────────────────────────────────────────────────
 const Skills = () => {
-  const [activeCat,   setActiveCat]   = useState("All");
-  const [anyHovered,  setAnyHovered]  = useState(false);
-  const [inView,      setInView]      = useState(false);
+  const [activeCat,  setActiveCat]  = useState("All");
+  const [anyHovered, setAnyHovered] = useState(false);
+  const [inView,     setInView]     = useState(false);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -97,6 +112,10 @@ const Skills = () => {
     setActiveCat(cat);
   };
 
+  const filteredSkills = SKILLS.filter(
+    (skill) => activeCat === "All" || activeCat === skill.cat
+  );
+
   return (
     <section className="skills" id="skills" ref={ref}>
       <div className="skills-container">
@@ -109,7 +128,7 @@ const Skills = () => {
 
         {/* headline */}
         <h2 className={`skills-headline ${inView ? "vis" : ""}`}>
-          The Stack I Ship With
+          The Stack I Test &amp; Ship With
         </h2>
 
         {/* category filters */}
@@ -126,22 +145,25 @@ const Skills = () => {
         </div>
 
         {/* pills */}
-<div className="skills-pills-outer">
-  <div className="skills-pills">
-    {SKILLS.filter(skill => activeCat === "All" || activeCat === skill.cat).map((skill, i) => (
-      <SkillPill
-        key={skill.name}
-        skill={skill}
-        index={i}
-        active={true}
-        anyHovered={anyHovered}
-        onHover={() => setAnyHovered(true)}
-        onLeave={() => setAnyHovered(false)}
-        inView={inView}
-      />
-    ))}
-  </div>
-</div>
+        <div className="skills-pills-outer">
+          <div className="skills-pills">
+            {filteredSkills.map((skill) => {
+              const originalIndex = SKILLS.indexOf(skill);
+              return (
+                <SkillPill
+                  key={skill.name}
+                  skill={skill}
+                  delay={DELAYS[originalIndex]}
+                  active={true}
+                  anyHovered={anyHovered}
+                  onHover={() => setAnyHovered(true)}
+                  onLeave={() => setAnyHovered(false)}
+                  inView={inView}
+                />
+              );
+            })}
+          </div>
+        </div>
 
       </div>
     </section>

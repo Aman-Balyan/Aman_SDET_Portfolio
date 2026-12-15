@@ -1,42 +1,42 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { motion, useInView, useAnimation } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import "./About.css";
 
 // ── CARDS DATA ──────────────────────────────────────────────
 const CARDS = [
   {
-    icon: "⚡",
-    title: "Backend Architect",
-    body: "Production-grade REST APIs serving real enterprise clients across compliance & energy domains. Clean code. Real scale.",
-    accent: "#6d8eff",
+    icon: "🔁",
+    title: "Test Automation Architect",
+    body: "Scalable Java & Python Selenium frameworks, REST Assured API suites, and Appium pipelines. Dynamic JS portals, Cloudflare bypass, headless runs — built for zero flakiness.",
+    accent: "#22d3ee",
     from: { x: -60, y: 0 },
   },
   {
-    icon: "🤝",
-    title: "Product Owner",
-    body: "Led client meetings with PTC & HPPC. Owned requirement gathering, cross-team delegation and UAT sign-off across multiple state deployments.",
+    icon: "🛡️",
+    title: "Enterprise Quality & Delivery",
+    body: "Delivering 99% QA accuracy across global accounts like Ford, Roche, and Microsoft. End-to-end ownership from STLC strategy and UAT to clean production sign-off.",
     accent: "#a855f7",
     from: { x: 0, y: 60 },
   },
   {
-    icon: "🔁",
-    title: "Automation Engineer",
-    body: "Replaced entire manual data pipelines with Selenium WebDriver automation. Dynamic JS pages, headless execution — zero human touch.",
-    accent: "#22d3ee",
+    icon: "⚡",
+    title: "White-Box & Backend Curiosity",
+    body: "My edge as an SDET: I build Spring Boot REST APIs and validate SQL database states directly. Understanding the architecture under the hood makes breaking it faster.",
+    accent: "#6d8eff",
     from: { x: 0, y: 60 },
   },
   {
-    icon: "🎨",
-    title: "Frontend Enthusiast",
-    body: "Building polished UIs with React is where backend logic meets creative instinct. This portfolio is proof — always levelling up.",
+    icon: "🚀",
+    title: "Builder & Explorer",
+    body: "Curiosity drives me beyond test scripts — from wiring Jenkins & SonarQube quality gates to crafting interactive React UIs like this portfolio and experimenting with AI evaluation.",
     accent: "#f472b6",
     from: { x: 60, y: 0 },
   },
 ];
 
 // ── HOOK TEXT ───────────────────────────────────────────────
-const HOOK = "I don't just write code — I own what I build, start to finish.";
-const SUBHOOK = "Started as a DevOps intern. Moved into QA automation. Became a full backend engineer owning entire platforms end to end — requirements, delivery,testing , client sign-off. All of it.";
+const HOOK = "I don't just find bugs — I engineer confidence into every release.";
+const SUBHOOK = "Started in DevOps CI/CD. Evolved into an SDET building resilient web, API, and mobile automation for global enterprise platforms. Driven by deep engineering curiosity across backend systems, quality gates, and modern UI craft.";
 
 // ── METEOR CANVAS ───────────────────────────────────────────
 const MeteorCanvas = () => {

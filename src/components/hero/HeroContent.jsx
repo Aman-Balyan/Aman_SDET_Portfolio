@@ -76,7 +76,7 @@ const HeroContent = () => {
           variant="secondary"
           href="/Aman_Balyan_Resume.pdf"
         >
-          Download Resume
+          Download 
         </Button>
       </motion.div>
 

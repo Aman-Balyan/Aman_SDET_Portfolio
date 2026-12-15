@@ -21,7 +21,7 @@ export const portfolio = {
   phone: "+91 8307070466",
   location: "India",
   linkedin: "www.linkedin.com/in/aman-balyan13",
-  resume: "./Aman_Balyan_Resume.pdf",
+  resume: "./xx.pdf",
 
   about: {
     summary:
